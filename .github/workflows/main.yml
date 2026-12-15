@@ -2,6 +2,9 @@ name: Unit tests
 
 on:
   push:
+    branches:
+      - main
+      - master
 
 jobs:
   test:
@@ -10,17 +13,14 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os:
-          - ubuntu-latest
-          - windows-latest
-    permissions:
-      contents: read
+        os: [ubuntu-latest, windows-latest]
+    
     steps:
       - name: Check out repository
-        uses: actions/checkout@v7
+        uses: actions/checkout@v4
 
       - name: Set up Python
-        uses: actions/setup-python@v7
+        uses: actions/setup-python@v5
         with:
           python-version: "3.x"
 
